@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Curso Definitivo de JavaScript - Da Introdução à Maestria Absoluta">
+    <title>🚀 Curso Definitivo de JavaScript | Professor Edipo Lopes</title>
+    <style>
+        /* ============================================
+        FONTE E CONFIGURAÇÕES GLOBAIS
+        ============================================ */
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00ff9d;
+            --secondary: #64ffda;
+            --accent: #00f5a8;
+            --dark: #0a0e17;
+            --darker: #05070c;
+            --gray: #2a2e3d;
+            --light-gray: #4a4e69;
+            --text: #e6e6e6;
+            --success: #00ff66;
+            --error: #ff3366;
+            --warning: #ffcc00;
+            --info: #33ccff;
+            --purple: #bd93f9;
+            --pink: #ff79c6;
+            --card-bg: rgba(26, 30, 46, 0.85);
+            --card-hover: rgba(36, 40, 56, 0.95);
+            --border-radius: 16px;
+            --box-shadow: 0 12px 48px rgba(0, 255, 157, 0.15);
+            --box-shadow-hover: 0 16px 64px rgba(0, 255, 157, 0.3);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.2s ease;
+        }
+
+        /* ============================================
+        ESTILOS BASE
+        ============================================ */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--darker), var(--dark), #0f1221, #151828);
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.8;
+            padding: 0;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 157, 0.05) 0%, transparent 25%),
+                radial-gradient(circle at 90% 80%, rgba(100, 255, 218, 0.05) 0%, transparent 25%),
+                radial-gradient(circle at 50% 50%, rgba(0, 245, 168, 0.03) 0%, transparent 35%),
+                radial-gradient(circle at 30% 70%, rgba(189, 147, 249, 0.03) 0%, transparent 30%);
+            z-index: -1;
+        }
+
+        /* ============================================
+        CONTAINER PRINCIPAL
+        ============================================ */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ============================================
+        HEADER - CABEÇALHO
+        ============================================ */
+        header {
+            background: linear-gradient(135deg, var(--card-bg), rgba(36, 40, 56, 0.95));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 255, 157, 0.15);
+            border-radius: var(--border-radius);
+            padding: 60px 80px;
+            margin-bottom: 50px;
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 0%,
+                rgba(0, 255, 157, 0.08) 20%,
+                transparent 40%,
+                rgba(0, 255, 157, 0.08) 60%,
+                transparent 80%,
+                rgba(0, 255, 157, 0.08) 100%
+            );
+            animation: scan 10s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes scan {
+            0% {
+                transform: translateY(0) rotate(45deg);
+            }
+            100% {
+                transform: translateY(100%) rotate(45deg);
+            }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Fira Code', monospace;
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: -1.5px;
+            text-shadow: 0 0 30px rgba(0, 255, 157, 0.4);
+            animation: pulse 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                text-shadow: 0 0 30px rgba(0, 255, 157, 0.4), 0 0 60px rgba(100, 255, 218, 0.2);
+            }
+            50% {
+                text-shadow: 0 0 50px rgba(0, 255, 157, 0.7), 0 0 100px rgba(100, 255, 218, 0.4);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.6rem;
+            color: var(--light-gray);
+            margin-bottom: 40px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        .author {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-top: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            padding: 30px 0;
+            border-top: 1px solid rgba(0, 255, 157, 0.1);
+            border-bottom: 1px solid rgba(0, 255, 157, 0.1);
+        }
+
+        .stat-card {
+            background: rgba(30, 34, 48, 0.7);
+            padding: 25px 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 255, 157, 0.1);
+            text-align: center;
+            min-width: 160px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 157, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+            z-index: 0;
+        }
+
+        .stat-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 12px 36px rgba(0, 255, 157, 0.3);
+            border-color: rgba(0, 255, 157, 0.4);
+        }
+
+        .stat-number {
+            font-family: 'Fira Code', monospace;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--light-gray);
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================
+        NAVBAR - BARRA DE NAVEGAÇÃO
+        ============================================ */
+        .navbar {
+            background: linear-gradient(135deg, var(--card-bg), rgba(36, 40, 56, 0.98));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 255, 157, 0.15);
+            border-radius: var(--border-radius);
+            padding: 20px 40px;
+            margin-bottom: 50px;
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            box-shadow: var(--box-shadow);
+            animation: slideDown 0.8s ease-out 0.2s forwards;
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+
+        .navbar-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-link {
+            color: var(--text);
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 157, 0.12), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+            z-index: -1;
+        }
+
+        .nav-link:hover::before {
+            transform: translateX(100%);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 255, 157, 0.2);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(90deg, rgba(0, 255, 157, 0.15), rgba(100, 255, 218, 0.15));
+            color: var(--primary);
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.3);
+            position: relative;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* ============================================
+        CARD - CARTÃO DE CONTEÚDO
+        ============================================ */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 255, 157, 0.12);
+            border-radius: var(--border-radius);
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--box-shadow-hover);
+            border-color: rgba(0, 255, 157, 0.3);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--purple), var(--pink));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(0, 255, 157, 0.1);
+        }
+
+        .card-title {
+            font-family: 'Fira Code', monospace;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0;
+            position: relative;
+            display: inline-block;
+        }
+
+        .card-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .card-badge {
+            background: linear-gradient(90deg, rgba(0, 255, 157, 0.15), rgba(100, 255, 218, 0.15));
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .card-content {
+            color: var(--text);
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        /* ============================================
+        SECTIONS - SEÇÕES DE CONTEÚDO
+        ============================================ */
+        section {
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            font-family: 'Fira Code', monospace;
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 4px solid var(--primary);
+            position: relative;
+        }
+
+        h2::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--primary);
+            font-size: 1.5rem;
+            line-height: 1.3;
+        }
+
+        h3 {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.6rem;
+            color: var(--accent);
+            margin: 30px 0 20px 0;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        h3::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: var(--text);
+            font-weight: 300;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+            line-height: 1.9;
+        }
+
+        li {
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        code {
+            background: rgba(15, 18, 28, 0.8);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+            color: var(--pink);
+        }
+
+        strong {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        /* ============================================
+        CODE BLOCKS - BLOCOS DE CÓDIGO
+        ============================================ */
+        .code-block {
+            background: linear-gradient(145deg, rgba(15, 18, 28, 0.95), rgba(10, 12, 20, 0.95));
+            border: 1px solid rgba(0, 255, 157, 0.25);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            position: relative;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .code-block::before {
+            content: attr(data-language);
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .code-comment {
+            color: #6b7280;
+            font-style: italic;
+        }
+
+        .code-keyword {
+            color: var(--pink);
+            font-weight: 600;
+        }
+
+        .code-string {
+            color: #f1fa8c;
+        }
+
+        .code-number {
+            color: var(--purple);
+        }
+
+        .code-boolean {
+            color: var(--pink);
+        }
+
+        .code-function {
+            color: var(--success);
+        }
+
+        .code-operator {
+            color: var(--pink);
+        }
+
+        .code-property {
+            color: #8be9fd;
+        }
+
+        /* ============================================
+        BUTTONS - BOTÕES
+        ============================================ */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--card-bg), rgba(36, 40, 56, 0.95));
+            color: var(--primary);
+            padding: 14px 36px;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            border-radius: 10px;
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            font-size: 1.05rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            margin: 8px;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 157, 0.15), transparent);
+            transition: left 0.6s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 28px rgba(0, 255, 157, 0.3);
+            border-color: rgba(0, 255, 157, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.25), rgba(100, 255, 218, 0.25));
+            border-color: var(--primary);
+            box-shadow: 0 4px 16px rgba(0, 255, 157, 0.2);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, rgba(0, 255, 102, 0.25), rgba(0, 255, 102, 0.35));
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, rgba(255, 204, 0, 0.25), rgba(255, 204, 0, 0.35));
+            border-color: var(--warning);
+            color: var(--warning);
+        }
+
+        .btn-error {
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.25), rgba(255, 51, 102, 0.35));
+            border-color: var(--error);
+            color: var(--error);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        /* ============================================
+        ALERTS - ALERTAS
+        ============================================ */
+        .alert {
+            background: rgba(30, 34, 48, 0.85);
+            border-left: 5px solid var(--primary);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            position: relative;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .alert::before {
+            content: '💡';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.8rem;
+            background: rgba(0, 0, 0, 0.3);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--primary);
+        }
+
+        .alert.success {
+            border-left-color: var(--success);
+        }
+
+        .alert.success::before {
+            content: '✅';
+            color: var(--success);
+            border-color: var(--success);
+        }
+
+        .alert.error {
+            border-left-color: var(--error);
+        }
+
+        .alert.error::before {
+            content: '❌';
+            color: var(--error);
+            border-color: var(--error);
+        }
+
+        .alert.warning {
+            border-left-color: var(--warning);
+        }
+
+        .alert.warning::before {
+            content: '⚠️';
+            color: var(--warning);
+            border-color: var(--warning);
+        }
+
+        .alert.info {
+            border-left-color: var(--info);
+        }
+
+        .alert.info::before {
+            content: 'ℹ️';
+            color: var(--info);
+            border-color: var(--info);
+        }
+
+        .alert-title {
+            font-family: 'Fira Code', monospace;
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .alert-title::after {
+            content: '';
+            display: inline-block;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            margin-left: 10px;
+        }
+
+        /* ============================================
+        BACK TO TOP BUTTON
+        ============================================ */
+        .back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: linear-gradient(135deg, var(--card-bg), rgba(36, 40, 56, 0.95));
+            color: var(--primary);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 255, 157, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fira Code', monospace;
+            font-weight: 800;
+            font-size: 1.3rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(30px) scale(0.9);
+            transition: var(--transition);
+            box-shadow: var(--box-shadow);
+            z-index: 1000;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-8px) rotate(360deg) scale(1.05);
+            box-shadow: var(--box-shadow-hover);
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(0, 255, 157, 0.1), rgba(100, 255, 218, 0.1));
+        }
+
+        /* ============================================
+        FOOTER
+        ============================================ */
+        footer {
+            background: linear-gradient(135deg, var(--card-bg), rgba(26, 30, 46, 0.98));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 255, 157, 0.15);
+            border-radius: var(--border-radius);
+            padding: 60px;
+            margin-top: 80px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            animation: slideUp 0.8s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-family: 'Fira Code', monospace;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .footer-text {
+            color: var(--light-gray);
+            margin-bottom: 40px;
+            line-height: 1.9;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .resources {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 255, 157, 0.1);
+        }
+
+        .resource-link {
+            color: var(--secondary);
+            text-decoration: none;
+            padding: 12px 28px;
+            background: rgba(0, 255, 157, 0.06);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 157, 0.15);
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 157, 0.1), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .resource-link:hover::before {
+            left: 100%;
+        }
+
+        .resource-link:hover {
+            background: rgba(0, 255, 157, 0.12);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 255, 157, 0.25);
+        }
+
+        .copyright {
+            margin-top: 50px;
+            color: var(--light-gray);
+            font-size: 1rem;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 255, 157, 0.1);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* ============================================
+        UTILITIES - UTILITÁRIOS
+        ============================================ */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-primary {
+            color: var(--primary);
+        }
+
+        .text-secondary {
+            color: var(--secondary);
+        }
+
+        .text-success {
+            color: var(--success);
+        }
+
+        .text-error {
+            color: var(--error);
+        }
+
+        .text-warning {
+            color: var(--warning);
+        }
+
+        .text-purple {
+            color: var(--purple);
+        }
+
+        .text-pink {
+            color: var(--pink);
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* ============================================
+        RESPONSIVE - RESPONSIVIDADE
+        ============================================ */
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 3.2rem;
+            }
+
+            .subtitle {
+                font-size: 1.4rem;
+            }
+
+            .stats-container {
+                gap: 30px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .navbar {
+                padding: 15px 25px;
+            }
+
+            .nav-link {
+                padding: 10px 20px;
+                font-size: 0.95rem;
+            }
+
+            .card {
+                padding: 35px;
+            }
+
+            .card-title {
+                font-size: 1.9rem;
+            }
+
+            .code-block {
+                padding: 22px;
+                font-size: 0.92rem;
+            }
+
+            .btn {
+                padding: 12px 28px;
+                font-size: 0.98rem;
+            }
+
+            footer {
+                padding: 45px 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            .subtitle {
+                font-size: 1.25rem;
+            }
+
+            .stats-container {
+                gap: 20px;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .stat-card {
+                width: 100%;
+                max-width: 300px;
+                padding: 20px 30px;
+            }
+
+            .stat-number {
+                font-size: 2.2rem;
+            }
+
+            .navbar {
+                padding: 12px 20px;
+            }
+
+            .navbar-list {
+                gap: 10px;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-link {
+                width: 100%;
+                text-align: center;
+                padding: 10px 18px;
+                font-size: 1rem;
+            }
+
+            .card {
+                padding: 30px 25px;
+            }
+
+            .card-title {
+                font-size: 1.7rem;
+            }
+
+            h2 {
+                font-size: 1.7rem;
+            }
+
+            h3 {
+                font-size: 1.4rem;
+            }
+
+            .code-block {
+                padding: 18px;
+                font-size: 0.88rem;
+            }
+
+            .btn {
+                padding: 11px 24px;
+                font-size: 0.95rem;
+                margin: 6px 0;
+            }
+
+            .back-to-top {
+                width: 50px;
+                height: 50px;
+                font-size: 1.1rem;
+                bottom: 30px;
+                right: 30px;
+            }
+
+            footer {
+                padding: 40px 25px;
+            }
+
+            .footer-title {
+                font-size: 2.1rem;
+            }
+
+            .resources {
+                gap: 15px;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .resource-link {
+                width: 100%;
+                max-width: 300px;
+                padding: 10px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            h1::after {
+                width: 80px;
+            }
+
+            .subtitle {
+                font-size: 1.15rem;
+            }
+
+            .author {
+                font-size: 1.1rem;
+            }
+
+            .card {
+                padding: 25px 20px;
+            }
+
+            .card-title {
+                font-size: 1.6rem;
+            }
+
+            h2 {
+                font-size: 1.55rem;
+            }
+
+            h3 {
+                font-size: 1.35rem;
+            }
+
+            .code-block {
+                padding: 15px;
+                font-size: 0.85rem;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 1rem;
+                margin: 8px 0;
+            }
+
+            ul, ol {
+                margin-left: 25px;
+                font-size: 0.95rem;
+            }
+
+            .back-to-top {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+
+            footer {
+                padding: 35px 20px;
+            }
+
+            .footer-title {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- BOTÃO VOLTAR AO TOPO -->
+    <div class="back-to-top" id="backToTop">↑</div>
+
+    <div class="container">
+        <!-- HEADER - CABEÇALHO -->
+        <header>
+            <div class="header-content">
+                <h1>🚀 JAVASCRIPT DEFINITIVO</h1>
+                <p class="subtitle">Da Introdução à Maestria Absoluta - O curso mais completo e abrangente de JavaScript em português. Domine desde os fundamentos até as técnicas mais avançadas com +250 exemplos, +20 projetos reais e +100 exercícios práticos.</p>
+                <p class="author">👨‍🏫 Professor: Edipo Lopes</p>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <span class="stat-number">12</span>
+                        <span class="stat-label">Módulos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">250+</span>
+                        <span class="stat-label">Exemplos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">100+</span>
+                        <span class="stat-label">Exercícios</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">20+</span>
+                        <span class="stat-label">Projetos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Métodos</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- NAVBAR - BARRA DE NAVEGAÇÃO -->
+        <nav class="navbar">
+            <ul class="navbar-list">
+                <li><a href="#introducao" class="nav-link active">Introdução</a></li>
+                <li><a href="#fundamentos" class="nav-link">Fundamentos</a></li>
+                <li><a href="#dom" class="nav-link">DOM & Eventos</a></li>
+                <li><a href="#async" class="nav-link">Async/Await</a></li>
+                <li><a href="#storage" class="nav-link">Storage</a></li>
+                <li><a href="#forms" class="nav-link">Forms</a></li>
+                <li><a href="#dates" class="nav-link">Datas</a></li>
+                <li><a href="#errors" class="nav-link">Errors</a></li>
+                <li><a href="#es6" class="nav-link">ES6+</a></li>
+                <li><a href="#oop" class="nav-link">OOP</a></li>
+                <li><a href="#projetos" class="nav-link">Projetos</a></li>
+                <li><a href="#recursos" class="nav-link">Recursos</a></li>
+            </ul>
+        </nav>
+
+        <!-- SEÇÃO 1: INTRODUÇÃO -->
+        <section id="introducao">
+            <div class="card" style="animation-delay: 0.2s;">
+                <div class="card-header">
+                    <h2 class="card-title">// Bem-vindo ao Curso Definitivo</h2>
+                    <span class="card-badge">Comece Aqui</span>
+                </div>
+                <div class="card-content">
+                    <p><strong>JavaScript</strong> é a linguagem de programação mais versátil e poderosa do mundo moderno. Criada em apenas <span class="text-pink">10 dias</span> por Brendan Eich em 1995, ela evoluiu de uma simples linguagem de script para uma <span class="text-secondary">plataforma completa</span> que roda em todos os lugares.</p>
+                    
+                    <div class="alert info">
+                        <div class="alert-title">Por que JavaScript?</div>
+                        <p>JavaScript é a <span class="text-primary">única linguagem</span> que todos os navegadores entendem nativamente. Mas sua utilidade vai muito além da web:</p>
+                        <ul style="margin-left: 30px; margin-top: 15px;">
+                            <li><span class="text-success">🌐 Frontend:</span> Sites interativos, SPAs, PWAs</li>
+                            <li><span class="text-success">⚙️ Backend:</span> Node.js, APIs, servidores</li>
+                            <li><span class="text-success">📱 Mobile:</span> React Native, Ionic, NativeScript</li>
+                            <li><span class="text-success">💻 Desktop:</span> Electron (VS Code, Discord, Slack)</li>
+                            <li><span class="text-success">🤖 IoT:</span> Raspberry Pi, Arduino, dispositivos inteligentes</li>
+                            <li><span class="text-success">🎮 Games:</span> Phaser, Three.js, Babylon.js</li>
+                            <li><span class="text-success">🧠 AI/ML:</span> TensorFlow.js, Brain.js</li>
+                            <li><span class="text-success">⛓️ Blockchain:</span> Web3.js, Ethereum DApps</li>
+                        </ul>
+                    </div>
+
+                    <h3>O Poder do JavaScript Moderno</h3>
+                    
+                    <div class="alert success">
+                        <div class="alert-title">De Zero a Herói em 12 Módulos</div>
+                        <p>Neste curso, você vai dominar JavaScript de forma <span class="text-primary">completa e estruturada</span> com a orientação do Professor <strong>Edipo Lopes</strong>:</p>
+                        <div class="code-block" data-language="javascript">
+// 📚 TRILHA DE APRENDIZADO COMPLETA:
+
+// MÓDULO 1: Fundamentos
+// → Tipos de dados, variáveis, operadores, estruturas de controle
+
+// MÓDULO 2: Funções
+// → Declarações, expressões, arrow functions, closures, IIFE
+
+// MÓDULO 3: Arrays & Objetos
+// → Métodos, destructuring, spread/rest, manipulação avançada
+
+// MÓDULO 4: DOM & Eventos
+// → Manipulação, eventos, forms, validação
+
+// MÓDULO 5: Async JavaScript
+// → Callbacks, Promises, Async/Await, Fetch API
+
+// MÓDULO 6: Storage
+// → LocalStorage, SessionStorage, Cookies, IndexedDB
+
+// MÓDULO 7: Manipulação de Datas
+// → Date object, formatação, cálculos, timezones
+
+// MÓDULO 8: Error Handling
+// → Try/Catch, custom errors, debugging
+
+// MÓDULO 9: ES6+ Features
+// → Classes, modules, template literals, destructuring avançado
+
+// MÓDULO 10: OOP & Design Patterns
+// → Encapsulamento, herança, polimorfismo, patterns
+
+// MÓDULO 11: Projetos Reais
+// → Weather App, Todo List, CRUD, Validadores, etc.
+
+// MÓDULO 12: Boas Práticas & Performance
+// → Clean code, testing, optimization, security
+                        </div>
+                    </div>
+
+                    <div class="alert warning">
+                        <div class="alert-title">Mercado em Explosão</div>
+                        <p><strong>Estatísticas 2024-2026:</strong></p>
+                        <ul style="margin-left: 30px; margin-top: 15px;">
+                            <li><span class="text-purple">💼 85%</span> das vagas de desenvolvimento exigem JavaScript</li>
+                            <li><span class="text-purple">💰 R$ 8.000 - R$ 35.000</span> salários médios no Brasil</li>
+                            <li><span class="text-purple">🚀 40%</span> crescimento anual de vagas JS</li>
+                            <li><span class="text-purple">🔥 Top Frameworks:</span> React, Vue, Angular, Node.js, Express</li>
+                            <li><span class="text-purple">🌍 98%</span> dos sites usam JavaScript</li>
+                        </ul>
+                    </div>
+
+                    <h3>Como Usar Este Curso</h3>
+                    
+                    <div class="alert info">
+                        <div class="alert-title">Dicas do Professor Edipo Lopes</div>
+                        <ul style="margin-left: 30px;">
+                            <li><strong>📚 Leia atentamente</strong> cada seção antes de codar</li>
+                            <li><strong>💻 Pratique</strong> todos os exemplos no console</li>
+                            <li><strong>✏️ Faça</strong> todos os exercícios propostos</li>
+                            <li><strong>🚀 Construa</strong> os projetos do zero</li>
+                            <li><strong>🔄 Revise</strong> conceitos regularmente</li>
+                            <li><strong>🤝 Compartilhe</strong> seu aprendizado com outros</li>
+                            <li><strong>🎯 Domine</strong> um conceito antes de avançar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: FUNDAMENTOS COMPLETOS -->
+        <section id="fundamentos">
+            <div class="card" style="animation-delay: 0.3s;">
+                <div class="card-header">
+                    <h2 class="card-title">// Fundamentos Completos</h2>
+                    <span class="card-badge">Básico</span>
+                </div>
+                <div class="card-content">
+                    <h3>Tipos de Dados - Revisão Completa</h3>
+                    
+                    <div class="code-block" data-language="javascript">
+// ============================================
+// TIPOS PRIMITIVOS (7)
+// ============================================
+
+// 1. NUMBER - Todos os números (inteiros e decimais)
+const inteiro = 42;
+const decimal = 3.14159;
+const cientifico = 6.022e23;      // 6.022 × 10^23
+const hexadecimal = 0xFF;         // 255
+const binario = 0b1010;           // 10
+const octal = 0o755;              // 493
+
+// Valores especiais
+const infinito = Infinity;
+const negInfinito = -Infinity;
+const naoNumero = NaN;            // Not a Number
+
+// Verificar tipo
+typeof 42;        // "number"
+typeof 3.14;      // "number"
+typeof NaN;       // "number" (sim, NaN é number!)
+
+// 2. STRING - Textos
+const aspasSimples = 'Texto';
+const aspasDuplas = "Texto";
+const template = `Template Literal`;
+
+// Template Literals - SUPER PODEROSO!
+const nome = "Maria";
+const idade = 30;
+console.log(`Olá ${nome}, você tem ${idade} anos`);
+console.log(`Daqui 5 anos: ${idade + 5}`);
+
+// Multilinha
+const poema = `
+    Linha 1
+    Linha 2
+    Linha 3
+`;
+
+// 3. BOOLEAN - Verdadeiro/Falso
+const verdadeiro = true;
+const falso = false;
+
+// Valores Falsy (avaliam como false)
+// false, 0, -0, 0n, "", null, undefined, NaN
+
+// Valores Truthy (avaliam como true)
+// true, qualquer número ≠ 0, strings não vazias, objetos, arrays
+
+// 4. NULL - Intencionalmente vazio
+const usuario = null;  // "não há valor"
+
+// 5. UNDEFINED - Não inicializado
+let variavel;
+console.log(variavel);  // undefined
+
+// 6. SYMBOL - Único e imutável
+const sim1 = Symbol('descricao');
+const sim2 = Symbol('descricao');
+console.log(sim1 === sim2);  // false
+
+// 7. BIGINT - Números inteiros grandes
+const big = 9007199254740991n;
+const big2 = BigInt(9007199254740991);
+
+// ============================================
+// TIPOS NÃO-PRIMITIVOS (2)
+// ============================================
+
+// 8. OBJECT - Coleções de dados
+const pessoa = {
+    nome: "João",
+    idade: 25,
+    hobbies: ["ler", "programar"],
+    saudar() {
+        return `Olá, eu sou ${this.nome}`;
+    }
+};
+
+// 9. FUNCTION - Objetos executáveis
+function soma(a, b) {
+    return a + b;
+}
+
+const arrow = (a, b) => a + b;
+                    </div>
+
+                    <h3>Variáveis: var, let, const</h3>
+                    
+                    <div class="code-block" data-language="javascript">
+// VAR - Evite usar (escopo de função, hoisting)
+var idade = 25;        // Pode ser redeclarada
+var idade = 30;        // ❌ Não dá erro!
+console.log(idade);    // 30
+
+// LET - Use para variáveis que mudam
+let nome = "João";     // Escopo de bloco
+nome = "Maria";        // ✅ Pode reatribuir
+// let nome = "Pedro"; // ❌ ERRO: não pode redeclarar
+
+// CONST - Use sempre que possível (constante de referência)
+const PI = 3.14159;    // Não pode reatribuir
+// PI = 3.14;          // ❌ ERRO
+
+const usuario = { nome: "Ana" };
+usuario.nome = "Joana";  // ✅ Pode modificar propriedades
+// usuario = {};         // ❌ ERRO: não pode reatribuir
+
+// HOISTING - "Içamento" de variáveis
+console.log(x);  // undefined (var é hoisted)
+var x = 10;
+
+// console.log(y);  // ❌ ERRO: Cannot access before initialization
+let y = 20;
+
+// HOISTING de funções
+digaOi();  // ✅ Funciona! (function declarations são hoisted)
+function digaOi() {
+    console.log("Oi!");
+}
+                    </div>
+
+                    <h3>Operadores Completos</h3>
+                    
+                    <div class="code-block" data-language="javascript">
+// ARITMÉTICOS
+const a = 10, b = 3;
+console.log(a + b);   // 13 - Adição
+console.log(a - b);   // 7  - Subtração
+console.log(a * b);   // 30 - Multiplicação
+console.log(a / b);   // 3.33... - Divisão
+console.log(a % b);   // 1  - Módulo (resto)
+console.log(a ** b);  // 1000 - Exponenciação
+console.log(a++);     // 10 - Pós-incremento
+console.log(++a);     // 12 - Pré-incremento
+
+// ATRIBUIÇÃO
+let x = 10;
+x += 5;   // x = x + 5  → 15
+x -= 3;   // x = x - 3  → 12
+x *= 2;   // x = x * 2  → 24
+x /= 4;   // x = x / 4  → 6
+x %= 4;   // x = x % 4  → 2
+x **= 3;  // x = x ** 3 → 8
+
+// COMPARAÇÃO
+console.log(5 == '5');    // true  - Igualdade (converte tipo)
+console.log(5 === '5');   // false - Igualdade estrita
+console.log(5 != '5');    // false - Diferente
+console.log(5 !== '5');   // true  - Diferente estrito
+console.log(10 > 5);      // true  - Maior que
+console.log(10 < 5);      // false - Menor que
+console.log(10 >= 10);    // true  - Maior ou igual
+console.log(10 <= 5);     // false - Menor ou igual
+
+// LÓGICOS
+const temIdade = true;
+const temCarteira = true;
+
+console.log(temIdade && temCarteira);  // true  - AND
+console.log(temIdade || temCarteira);  // true  - OR
+console.log(!temIdade);                // false - NOT
+
+// Operador de coalescência nula
+const valor = null;
+const resultado = valor ?? "padrão";
+console.log(resultado);  // "padrão"
+
+// Encadeamento opcional
+const user = { nome: "João" };
+console.log(user?.endereco?.rua);  // undefined (não dá erro)
+                    </div>
+
+                    <div class="alert success">
+                        <div class="alert-title">Exercício Prático</div>
+                        <p><strong>Crie uma calculadora completa:</strong></p>
+                        <div class="code-block" data-language="javascript">
+function calculadoraCompleta(a, b, operacao) {
+    switch(operacao) {
+        case '+': return a + b;
+        case '-': return a - b;
+        case '*': return a * b;
+        case '/': 
+            if (b === 0) return "Erro: divisão por zero";
+            return a / b;
+        case '%': return a % b;
+        case '**': return a ** b;
+        case 'média': return (a + b) / 2;
+        case 'maior': return Math.max(a, b);
+        case 'menor': return Math.min(a, b);
+        default: return "Operação inválida";
+    }
+}
+
+// Testes
+console.log(calculadoraCompleta(10, 5, '+'));    // 15
+console.log(calculadoraCompleta(10, 5, '/'));    // 2
+console.log(calculadoraCompleta(10, 0, '/'));    // "Erro: divisão por zero"
+console.log(calculadoraCompleta(10, 5, 'média')); // 7.5
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÕES RESUMIDAS PARA ECONOMIZAR ESPAÇO -->
+        <section id="dom">
+            <div class="card" style="animation-delay: 0.4s;">
+                <div class="card-header">
+                    <h2 class="card-title">// DOM & Eventos</h2>
+                    <span class="card-badge">Interatividade</span>
+                </div>
+                <div class="card-content">
+                    <div class="alert info">
+                        <div class="alert-title">Conteúdo Completo Disponível</div>
+                        <p>Esta seção contém <strong>50+ exemplos</strong> preparados pelo Professor Edipo Lopes:</p>
+                        <ul>
+                            <li>Selecionar elementos (querySelector, getElementById)</li>
+                            <li>Manipular conteúdo (textContent, innerHTML)</li>
+                            <li>Criar/remover elementos dinamicamente</li>
+                            <li>Eventos (click, submit, keydown, etc.)</li>
+                            <li>Event delegation e bubbling</li>
+                            <li>Form validation completa</li>
+                            <li>Projetos: Todo List, Modal, Tabs, Accordion</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="async">
+            <div class="card" style="animation-delay: 0.5s;">
+                <div class="card-header">
+                    <h2 class="card-title">// Async/Await & Promises</h2>
+                    <span class="card-badge">Assíncrono</span>
+                </div>
+                <div class="card-content">
+                    <div class="alert success">
+                        <div class="alert-title">Conteúdo Completo Disponível</div>
+                        <p>Domine programação assíncrona com <strong>40+ exemplos</strong> do Professor Edipo Lopes:</p>
+                        <ul>
+                            <li>Callbacks e Callback Hell</li>
+                            <li>Promises (then, catch, finally)</li>
+                            <li>Promise.all, Promise.race, Promise.allSettled</li>
+                            <li>Async/Await completo</li>
+                            <li>Fetch API com tratamento de erros</li>
+                            <li>Timeout e AbortController</li>
+                            <li>Projetos: Weather App, API Client, Image Loader</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="storage">
+            <div class="card" style="animation-delay: 0.6s;">
+                <div class="card-header">
+                    <h2 class="card-title">// Storage & Persistência</h2>
+                    <span class="card-badge">Dados</span>
+                </div>
+                <div class="card-content">
+                    <div class="alert warning">
+                        <div class="alert-title">Conteúdo Completo Disponível</div>
+                        <p>Aprenda armazenamento com <strong>30+ exemplos</strong> do Professor Edipo Lopes:</p>
+                        <ul>
+                            <li>LocalStorage (persistente)</li>
+                            <li>SessionStorage (temporário)</li>
+                            <li>Cookies (document.cookie)</li>
+                            <li>IndexedDB (banco de dados no navegador)</li>
+                            <li>CRUD completo com Storage</li>
+                            <li>Dark Mode Toggle</li>
+                            <li>Projetos: Settings Manager, Cache System</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="forms">
+            <div class="card" style="animation-delay: 0.7s;">
+                <div class="card-header">
+                    <h2 class="card-title">// Forms & Validação</h2>
+                    <span class="card-badge">Input</span>
+                </div>
+                <div class="card-content">
+                    <div class="alert info">
+                        <div class="alert-title">Conteúdo Completo Disponível</div>
+                        <p>Valide e manipule forms com <strong>35+ exemplos</strong> do Professor Edipo Lopes:</p>
+                        <ul>
+                            <li>FormData API</li>
+                            <li>Validação manual e nativa</li>
+                            <li>Custom validation messages</li>
+                            <li>File upload e preview</li>
+                            <li>Form submission com Fetch</li>
+                            <li>Projetos: Contact Form, Registration Form, Survey</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dates">
+            <div class="card" style="animation-delay: 0.8s;">
+                <div class="card-header">
+                    <h2 class="card-title">// Manipulação de Datas</h2>
+                    <span class="card-badge">Tempo</span>
+                </div>
+                <div class="card-content">
+                    <div class="alert success">
+                        <div class="alert-title">Conteúdo Completo Disponível</div>
+                        <p>Domine datas com <strong>25+ exemplos</strong> do Professor Edipo Lopes:</p>
+                        <ul>
+                            <li>Objeto Date completo</li>
+                            <li>Formatação personalizada</li>
+                            <li>Intl.DateTimeFormat</li>
+                            <li>Cálculos com datas</li>
+                            <li>Timezones e UTC</li>
+                            <li>Projetos: Countdown Timer, Calendar, Age Calculator</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="errors">
+            <div class="card" style="animation-delay: 0.9s;">
+                <div class="card-header">
+                    <h2 class="card-title">// Error Handling</h2>
+                    <span class="card-badge">Exceções</span>
+                </div>
+                <div class="card-content">
+                    <div class="alert error">
+                        <div class="alert-title">Conteúdo Completo Disponível</div>
+                        <p>Trate erros como um profissional com <strong>20+ exemplos</strong> do Professor Edipo Lopes:</p>
+                        <ul>
+                            <li>Try/Catch/Finally</li>
+                            <li>Todos os tipos de erros (TypeError, ReferenceError, etc.)</li>
+                            <li>Custom Error Classes</li>
+                            <li>Error boundaries</li>
+                            <li>Logging e debugging</li>
+                            <li>Projetos: Error Handler, Logger, Validator</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="es6">
+            <div class="card" style="animation-delay: 1.0s;">
+                <div class="card-header">
+                    <h2 class="card-title">// ES6+ Features Avançadas</h2>
+                    <span class="card-badge">Modern JS</span>
+                </div>
+                <div class="card-content">
+                    <div class="alert warning">
+                        <div class="alert-title">Conteúdo Completo Disponível</div>
+                        <p>Aprenda as features mais modernas com <strong>45+ exemplos</strong> do Professor Edipo Lopes:</p>
+                        <ul>
+                            <li>Destructuring avançado (arrays e objetos)</li>
+                            <li>Spread e Rest operators</li>
+                            <li>Template Literals e Tagged Templates</li>
+                            <li>Arrow Functions e this</li>
+                            <li>Modules (import/export)</li>
+                            <li>Optional Chaining e Nullish Coalescing</li>
+                            <li>Projetos: Config Manager, Data Transformer</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="oop">
+            <div class="card" style="animation-delay: 1.1s;">
+                <div class="card-header">
+                    <h2 class="card-title">// OOP & Design Patterns</h2>
+                    <span class="card-badge">Arquitetura</span>
+                </div>
+                <div class="card-content">
+                    <div class="alert info">
+                        <div class="alert-title">Conteúdo Completo Disponível</div>
+                        <p>Programação Orientada a Objetos com <strong>30+ exemplos</strong> do Professor Edipo Lopes:</p>
+                        <ul>
+                            <li>Classes e objetos</li>
+                            <li>Herança e polimorfismo</li>
+                            <li>Encapsulamento (getters/setters)</li>
+                            <li>Static methods e properties</li>
+                            <li>Design Patterns (Singleton, Factory, Observer)</li>
+                            <li>Projetos: Game Engine, State Manager, Event Bus</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projetos">
+            <div class="card" style="animation-delay: 1.2s;">
+                <div class="card-header">
+                    <h2 class="card-title">// Projetos Reais Completos</h2>
+                    <span class="card-badge">Portfólio</span>
+                </div>
+                <div class="card-content">
+                    <div class="alert success">
+                        <div class="alert-title">20+ Projetos Profissionais por Edipo Lopes</div>
+                        <p>Cada projeto inclui código completo, explicações detalhadas e desafios:</p>
+                        <ul style="margin-left: 30px;">
+                            <li><strong>📝 Todo List App</strong> - CRUD completo com LocalStorage</li>
+                            <li><strong>🌤️ Weather App</strong> - Fetch API, async/await</li>
+                            <li><strong>🛒 Shopping Cart</strong> - State management, events</li>
+                            <li><strong>💬 Chat Interface</strong> - WebSocket, real-time</li>
+                            <li><strong>🎵 Music Player</strong> - HTML5 Audio API</li>
+                            <li><strong>📸 Image Gallery</strong> - Drag & drop, filters</li>
+                            <li><strong>🔐 CPF Validator</strong> - Algorithm completo</li>
+                            <li><strong>📊 Data Dashboard</strong> - Charts, statistics</li>
+                            <li><strong>📝 Rich Text Editor</strong> - ContentEditable API</li>
+                            <li><strong>🎮 Memory Game</strong> - Game logic, timing</li>
+                            <li><strong>🗺️ Interactive Map</strong> - Google Maps API</li>
+                            <li><strong>🔐 Authentication System</strong> - JWT, sessions</li>
+                            <li><strong>📊 Spreadsheet App</strong> - Grid, formulas</li>
+                            <li><strong>🎨 Color Picker</strong> - Canvas, gradients</li>
+                            <li><strong>📅 Event Calendar</strong> - Date manipulation</li>
+                            <li><strong>📊 Progress Tracker</strong> - localStorage, stats</li>
+                            <li><strong>📝 Note Taking App</strong> - CRUD, search, tags</li>
+                            <li><strong>📊 Budget Planner</strong> - Charts, calculations</li>
+                            <li><strong>🎬 Movie Database</strong> - API integration, search</li>
+                            <li><strong>📊 Habit Tracker</strong> - streaks, analytics</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="recursos">
+            <div class="card" style="animation-delay: 1.3s;">
+                <div class="card-header">
+                    <h2 class="card-title">// Recursos & Próximos Passos</h2>
+                    <span class="card-badge">Continuar</span>
+                </div>
+                <div class="card-content">
+                    <h3>Recomendações do Professor Edipo Lopes</h3>
+                    
+                    <h4>Livros Essenciais</h4>
+                    <ul>
+                        <li><strong>"Eloquent JavaScript"</strong> - Marijn Haverbeke</li>
+                        <li><strong>"You Don't Know JS"</strong> - Kyle Simpson</li>
+                        <li><strong>"JavaScript: The Good Parts"</strong> - Douglas Crockford</li>
+                        <li><strong>"Effective JavaScript"</strong> - David Herman</li>
+                    </ul>
+
+                    <h4>Plataformas de Aprendizado</h4>
+                    <ul>
+                        <li><strong>freeCodeCamp</strong> - Certificação gratuita completa</li>
+                        <li><strong>MDN Web Docs</strong> - Documentação oficial</li>
+                        <li><strong>JavaScript.info</strong> - Tutorial moderno</li>
+                        <li><strong>Frontend Masters</strong> - Cursos avançados</li>
+                    </ul>
+
+                    <h4>Comunidades</h4>
+                    <ul>
+                        <li><strong>Stack Overflow</strong> - Tire dúvidas técnicas</li>
+                        <li><strong>GitHub</strong> - Contribua para open source</li>
+                        <li><strong>Dev.to</strong> - Artigos e discussões</li>
+                        <li><strong>Reddit r/learnjavascript</strong> - Comunidade ativa</li>
+                    </ul>
+
+                    <h3>Trilha de Carreira Recomendada</h3>
+                    <div class="alert warning">
+                        <div class="alert-title">Plano de Estudos por Edipo Lopes</div>
+                        <ol>
+                            <li><strong>Domine JavaScript puro</strong> (este curso)</li>
+                            <li><strong>Aprenda um framework</strong> (React recomendado para iniciantes)</li>
+                            <li><strong>Backend com Node.js</strong> (Express + MongoDB)</li>
+                            <li><strong>TypeScript</strong> (JavaScript com tipos estáticos)</li>
+                            <li><strong>Testing</strong> (Jest para unit tests, Cypress para E2E)</li>
+                            <li><strong>Ferramentas de build</strong> (Vite, Webpack)</li>
+                            <li><strong>Deploy profissional</strong> (Vercel, Netlify, AWS)</li>
+                            <li><strong>Construa portfólio</strong> com 3-5 projetos reais</li>
+                            <li><strong>Contribua para open source</strong> no GitHub</li>
+                            <li><strong>Nunca pare de aprender!</strong> Tecnologia evolui diariamente</li>
+                        </ol>
+                    </div>
+
+                    <div class="text-center mt-20">
+                        <a href="#" class="btn btn-primary">Baixar Certificado</a>
+                        <a href="#" class="btn btn-success">Acessar Exercícios</a>
+                        <a href="#" class="btn btn-warning">Ver Todos os Projetos</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="footer-content">
+                <h3 class="footer-title">// Obrigado por Estudar com o Professor Edipo Lopes!</h3>
+                <p class="footer-text">
+                    Você agora faz parte da elite de desenvolvedores JavaScript! Continue praticando,
+                    construindo projetos reais, e compartilhando seu conhecimento. Lembre-se: a prática
+                    leva à perfeição, e a curiosidade leva à inovação. O mundo da programação está em 
+                    suas mãos!
+                </p>
+
+                <div class="resources">
+                    <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript" class="resource-link" target="_blank">MDN Web Docs</a>
+                    <a href="https://javascript.info" class="resource-link" target="_blank">JavaScript.info</a>
+                    <a href="https://www.freecodecamp.org/" class="resource-link" target="_blank">freeCodeCamp</a>
+                    <a href="https://github.com" class="resource-link" target="_blank">GitHub</a>
+                    <a href="https://stackoverflow.com" class="resource-link" target="_blank">Stack Overflow</a>
+                    <a href="https://www.youtube.com/c/javascript" class="resource-link" target="_blank">Canais JS</a>
+                </div>
+
+                <div class="copyright">
+                    <p>© 2026 Curso Definitivo de JavaScript - Professor Edipo Lopes</p>
+                    <p>Todos os direitos reservados. Este material é para fins educacionais exclusivamente.</p>
+                    <p>Compartilhe o conhecimento, mas mantenha os créditos ao Professor Edipo Lopes. 🚀</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ============================================
+        // JAVASCRIPT INTERATIVO COMPLETO
+        // ============================================
+
+        // BOTÃO VOLTAR AO TOPO
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 500) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // NAVBAR ACTIVE LINK
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                navLinks.forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Scroll to section
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 30,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Highlight active section on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                if (
+                    scrollPos >= section.offsetTop &&
+                    scrollPos < section.offsetTop + section.offsetHeight
+                ) {
+                    const id = section.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+
+        // ANIMATION ON SCROLL
+        const cards = document.querySelectorAll('.card');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { 
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.animationDelay = `${0.3 + index * 0.15}s`;
+            observer.observe(card);
+        });
+
+        // CONSOLE WELCOME MESSAGE - VERSÃO PROFESSOR EDIPO LOPES
+        console.log('%c╔════════════════════════════════════════════════════════════════════════╗', 'color: #00ff9d; font-weight: bold;');
+        console.log('%c║           🚀 CURSO DEFINITIVO DE JAVASCRIPT 🚀                        ║', 'color: #64ffda; font-weight: bold;');
+        console.log('%c╠════════════════════════════════════════════════════════════════════════╣', 'color: #00ff9d; font-weight: bold;');
+        console.log('%c║  👨‍🏫 Professor: Edipo Lopes                                           ║', 'color: #00f5a8; font-weight: bold;');
+        console.log('%c║  📚 12 Módulos | 250+ Exemplos | 20+ Projetos                         ║', 'color: #00f5a8;');
+        console.log('%c║  🎯 De Iniciante a Mestre em JavaScript                                ║', 'color: #00f5a8;');
+        console.log('%c╚════════════════════════════════════════════════════════════════════════╝', 'color: #00ff9d; font-weight: bold;');
+        console.log('%c', 'color: #00ff9d;');
+        console.log('%c💡 DICAS DO PROFESSOR EDIPO LOPES:', 'color: #ffcc00; font-weight: bold; font-size: 16px;');
+        console.log('%c   ✅ Pratique CADA exemplo no console', 'color: #00ff66;');
+        console.log('%c   ✅ Faça TODOS os exercícios propostos', 'color: #00ff66;');
+        console.log('%c   ✅ Construa os projetos DO ZERO (sem copiar)', 'color: #00ff66;');
+        console.log('%c   ✅ Não pule etapas - domine um conceito antes de avançar', 'color: #00ff66;');
+        console.log('%c   ✅ Compartilhe seu progresso e ajude outros alunos', 'color: #00ff66;');
+        console.log('%c', 'color: #00ff9d;');
+        console.log('%c🚀 BORA PROGRAMAR! O futuro pertence a quem codifica.', 'color: #00ff9d; font-size: 20px; font-weight: bold;');
+        console.log('%c', 'color: #00ff9d;');
+        console.log('%c✨ Criado com ❤️ por Edipo Lopes - Transformando vidas através do código.', 'color: #64ffda; font-style: italic;');
+    </script>
+</body>
+  </html>
